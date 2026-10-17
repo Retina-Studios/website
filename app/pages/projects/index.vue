@@ -52,9 +52,19 @@ useHead({
                 <img src="/images/projects/tile-vignettes-logo.png" alt="Vignettes" />
               </NuxtLink>
             </div>
+            <div class="project-column poetcast-column">
+              <NuxtLink class="project-name-card" to="/projects/poetcast">
+                <span>PoetCast</span>
+              </NuxtLink>
+            </div>
             <div class="project-column sessions-column">
               <NuxtLink class="sessions-card" to="/retina-sessions">
                 <img src="/images/projects/tile-sessions-logo.png" alt="Retina Sessions" />
+              </NuxtLink>
+            </div>
+            <div class="project-column para-pente-column">
+              <NuxtLink class="project-name-card" to="/projects/para-pente">
+                <span>ΠΑΡΑ ΠΕΝΤΕ</span>
               </NuxtLink>
             </div>
           </div>
@@ -227,7 +237,7 @@ useHead({
   width: 980px;
   max-width: 100%;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -238,6 +248,7 @@ useHead({
 }
 
 .films-column {
+  grid-column: 1 / -1;
   background: #fff url('/images/projects/tile-films-bg.jpg') center / cover no-repeat;
 }
 
@@ -247,6 +258,20 @@ useHead({
 
 .sessions-column {
   background: #fff url('/images/projects/tile-sessions-bg.jpg') center / cover no-repeat;
+}
+
+.poetcast-column {
+  background: #101924 url('/images/projects/tile-poetcast-bg.webp') center / cover no-repeat;
+}
+
+.para-pente-column {
+  background: #e8d7a1 url('/images/projects/tile-para-pente-bg.webp') center / cover no-repeat;
+}
+
+.para-pente-column .project-name-card {
+  color: #113d65;
+  font-family: 'Arial Black', 'RetinaAvenirHeavy', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 900;
 }
 
 .films-card {
@@ -335,6 +360,31 @@ useHead({
   margin-top: 0;
   margin-bottom: 0;
   object-fit: cover;
+}
+
+.project-name-card {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: inherit;
+  font-family: 'RetinaAvenirHeavy', 'Helvetica Neue', Arial, sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: transform 0.4s ease-in-out;
+}
+
+.poetcast-column .project-name-card {
+  color: #fff;
+  font-family: 'American Typewriter', 'Courier New', monospace;
+  -webkit-text-stroke: 3px #000;
+  paint-order: stroke fill;
+}
+
+.project-name-card:hover {
+  transform: scale(1.08);
 }
 
 .site-footer-clone {
