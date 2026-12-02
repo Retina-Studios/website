@@ -81,10 +81,27 @@ useSeoMeta({
       <h2 id="fund-jury-title">Κριτική επιτροπή</h2>
       <p class="fund-section-copy">
         Η κριτική επιτροπή θα διαβάσει τα σενάρια και θα επιλέξει το έργο που θα λάβει την ενίσχυση.
-        Τα μέλη της επιτροπής θα παρουσιαστούν εδώ.
       </p>
       <ul class="jury-list" role="list">
-        <li v-for="position in 3" :key="position" class="jury-card">
+        <li class="jury-card">
+          <div class="jury-portrait">
+            <img
+              src="/images/retina-fund/kiki-tsiridou.webp"
+              alt="Κική Τσιρίδου"
+              width="720"
+              height="616"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <h3>Κική Τσιρίδου</h3>
+          <p>Σεναριογράφος · Εκπαιδευτικός</p>
+          <p class="jury-bio">
+            Ενεργή στην κινηματογραφική δημιουργία στη Δράμα, με εμπειρία στη συγγραφή σεναρίου
+            και την εκπαίδευση νέων δημιουργών.
+          </p>
+        </li>
+        <li v-for="position in 2" :key="position" class="jury-card">
           <div class="jury-portrait-placeholder">
             <img src="/images/retina-fund/judge-placeholder.svg" alt="" width="24" height="24" />
           </div>
@@ -335,6 +352,19 @@ h2 {
   background: #f2f2f2;
 }
 
+.jury-portrait {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #f2f2f2;
+}
+
+.jury-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .jury-portrait-placeholder img {
   width: min(36%, 7rem);
   height: auto;
@@ -350,6 +380,11 @@ h2 {
 .jury-card p {
   margin: 0;
   color: #555;
+}
+
+.jury-card .jury-bio {
+  margin-top: 1rem;
+  line-height: 1.55;
 }
 
 @media (max-width: 800px) {
