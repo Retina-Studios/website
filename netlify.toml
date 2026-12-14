@@ -1,5 +1,5 @@
 [build]
-  command = "npm run generate && cp -R love dist/love"
+  command = "npm run generate"
   publish = "dist"
 
 [build.environment]
@@ -17,7 +17,12 @@
 
 [[redirects]]
 from = "/love"
-to = "/love/"
+to = "https://love.retinastudios.gr/"
+status = 301
+
+[[redirects]]
+from = "/love/*"
+to = "https://love.retinastudios.gr/:splat"
 status = 301
 
 [[redirects]]
