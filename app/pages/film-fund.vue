@@ -3,6 +3,33 @@ useSeoMeta({
   title: 'Retina x Emphasis Film Fund | Retina Studios',
   description: 'Η Retina Studios και το Emphasis Art Centre προσφέρουν €1.000 σε μετρητά και ενοικίαση εξοπλισμού αξίας €1.000 για ταινία μικρού μήκους στη Βόρεια Ελλάδα.',
 })
+
+const jury = [
+  {
+    name: 'Κική Τσιρίδου',
+    photo: '/images/retina-fund/kiki-tsiridou.webp',
+    role: 'Σεναριογράφος · Εκπαιδευτικός',
+    bio: 'Ενεργή στην κινηματογραφική δημιουργία στη Δράμα, με εμπειρία στη συγγραφή σεναρίου και την εκπαίδευση νέων δημιουργών.',
+  },
+  {
+    name: 'Βασίλης Λουλές',
+    photo: '/images/retina-fund/vasilis-loules.webp',
+    role: 'Σκηνοθέτης μυθοπλασίας και ντοκιμαντέρ',
+    bio: 'Σκηνοθέτησε το ντοκιμαντέρ «Φιλιά εις τα παιδιά» και βραβευμένες ταινίες μικρού μήκους. Συνεργάστηκε με την ΕΡΤ ως συντονιστής του προγράμματος «μικροφίλμ» για ταινίες μικρού μήκους.',
+  },
+  null,
+  null,
+  null,
+]
+
+const juryDialog = ref<HTMLDialogElement | null>(null)
+const selectedJuror = ref<(typeof jury)[number]>(null)
+
+async function showJuror(juror: (typeof jury)[number]) {
+  selectedJuror.value = juror
+  await nextTick()
+  juryDialog.value?.showModal()
+}
 </script>
 
 <template>
@@ -84,50 +111,32 @@ useSeoMeta({
         Η κριτική επιτροπή θα διαβάσει τα σενάρια και θα επιλέξει το έργο που θα λάβει την ενίσχυση.
       </p>
       <ul class="jury-list" role="list">
-        <li class="jury-card">
-          <div class="jury-portrait">
+        <li v-for="(juror, index) in jury" :key="index">
+          <button type="button" class="jury-card" aria-haspopup="dialog" @click="showJuror(juror)">
             <img
-              src="/images/retina-fund/kiki-tsiridou.webp"
-              alt="Κική Τσιρίδου"
-              width="720"
-              height="616"
+              class="jury-portrait"
+              :class="{ 'jury-placeholder': !juror }"
+              :src="juror?.photo ?? '/images/retina-fund/judge-placeholder.svg'"
+              alt=""
               loading="lazy"
               decoding="async"
             />
-          </div>
-          <h3>Κική Τσιρίδου</h3>
-          <p>Σεναριογράφος · Εκπαιδευτικός</p>
-          <p class="jury-bio">
-            Ενεργή στην κινηματογραφική δημιουργία στη Δράμα, με εμπειρία στη συγγραφή σεναρίου
-            και την εκπαίδευση νέων δημιουργών.
-          </p>
-        </li>
-        <li class="jury-card">
-          <div class="jury-portrait">
-            <img
-              src="/images/retina-fund/vasilis-loules.webp"
-              alt="Βασίλης Λουλές"
-              width="720"
-              height="897"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <h3>Βασίλης Λουλές</h3>
-          <p>Σκηνοθέτης μυθοπλασίας και ντοκιμαντέρ</p>
-          <p class="jury-bio">
-            Σκηνοθέτησε το ντοκιμαντέρ «Φιλιά εις τα παιδιά» και βραβευμένες ταινίες μικρού μήκους.
-            Συνεργάστηκε με την ΕΡΤ ως συντονιστής του προγράμματος «μικροφίλμ» για ταινίες μικρού μήκους.
-          </p>
-        </li>
-        <li class="jury-card">
-          <div class="jury-portrait-placeholder">
-            <img src="/images/retina-fund/judge-placeholder.svg" alt="" width="24" height="24" />
-          </div>
-          <h3>Όνομα κριτή</h3>
-          <p>Ιδιότητα</p>
+            <span>{{ juror?.name ?? 'Προσεχώς' }}</span>
+          </button>
         </li>
       </ul>
+      <dialog ref="juryDialog" class="jury-dialog" aria-labelledby="juror-name" @click.self="juryDialog?.close()">
+        <article>
+          <button type="button" class="jury-close" aria-label="Κλείσιμο" @click="juryDialog?.close()">×</button>
+          <img v-if="selectedJuror" :src="selectedJuror.photo" alt="" />
+          <h3 id="juror-name">{{ selectedJuror?.name ?? 'Μέλος της κριτικής επιτροπής' }}</h3>
+          <template v-if="selectedJuror">
+            <strong>{{ selectedJuror.role }}</strong>
+            <p>{{ selectedJuror.bio }}</p>
+          </template>
+          <p v-else>Το όνομα και το βιογραφικό του μέλους θα ανακοινωθούν σύντομα.</p>
+        </article>
+      </dialog>
     </section>
 
     <section id="apply" class="fund-process" aria-labelledby="fund-process-title">
@@ -356,59 +365,93 @@ h2 {
 }
 
 .jury-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.jury-card {
-  border: 1px solid #e5e5e5;
-  padding: 1rem;
+.jury-list li {
+  flex: 0 0 calc((100% - 2rem) / 3);
+  min-width: 0;
 }
 
-.jury-portrait-placeholder {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 5;
-  background: #f2f2f2;
+.jury-card,
+.jury-close {
+  cursor: pointer;
+  background: white;
+  color: #111;
+  border: 1px solid #111;
+}
+
+.jury-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  height: 100%;
+  min-height: 5rem;
+  padding: 0.75rem;
+  font: 700 1.125rem 'RetinaAvenirHeavy', Arial, sans-serif;
+  text-align: center;
 }
 
 .jury-portrait {
+  width: 100%;
   aspect-ratio: 4 / 5;
-  overflow: hidden;
+  object-fit: cover;
   background: #f2f2f2;
 }
 
-.jury-portrait img {
+.jury-placeholder {
+  object-fit: scale-down;
+}
+
+.jury-card:hover,
+.jury-card:focus-visible,
+.jury-close:hover {
+  background: #f9d342;
+}
+
+.jury-dialog {
+  width: min(28rem, 90vw);
+  border: 0;
+  padding: 0;
+  overscroll-behavior: contain;
+}
+
+.jury-dialog::backdrop {
+  background: rgb(0 0 0 / 70%);
+}
+
+.jury-dialog article {
+  padding: 3.5rem 1.5rem 1.5rem;
+  line-height: 1.55;
+}
+
+.jury-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 44px;
+  height: 44px;
+  font-size: 1.75rem;
+}
+
+.jury-dialog img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  max-height: 40dvh;
+  object-fit: contain;
 }
 
-.jury-portrait-placeholder img {
-  width: min(36%, 7rem);
-  height: auto;
-  opacity: 0.38;
-}
-
-.jury-card h3 {
+.jury-dialog h3 {
   margin: 1rem 0 0.25rem;
-  font-family: 'RetinaAvenirHeavy', Arial, sans-serif;
-  font-size: 1.25rem;
-}
-
-.jury-card p {
-  margin: 0;
-  color: #555;
-}
-
-.jury-card .jury-bio {
-  margin-top: 1rem;
-  line-height: 1.55;
+  font-size: 1.5rem;
 }
 
 @media (max-width: 800px) {
@@ -425,7 +468,17 @@ h2 {
   }
 
   .jury-list {
-    grid-template-columns: 1fr;
+    gap: 0.375rem;
+  }
+
+  .jury-list li {
+    flex-basis: calc((100% - 0.75rem) / 3);
+  }
+
+  .jury-card {
+    padding: 0.25rem;
+    font-size: clamp(0.8125rem, 3.75vw, 1rem);
+    overflow-wrap: anywhere;
   }
 }
 
