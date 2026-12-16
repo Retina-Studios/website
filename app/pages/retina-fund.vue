@@ -1,7 +1,7 @@
 <script setup lang="ts">
 useSeoMeta({
-  title: 'Retina Fund | Retina Studios',
-  description: 'Το Retina Fund προσφέρει €1.000 σε μετρητά και ενοικίαση εξοπλισμού αξίας €1.000 για ταινία που θα γυριστεί στη Βόρεια Ελλάδα.',
+  title: 'Retina x Emphasis Film Fund | Retina Studios',
+  description: 'Η Retina Studios και το Emphasis Art Centre προσφέρουν €1.000 σε μετρητά και ενοικίαση εξοπλισμού αξίας €1.000 για ταινία μικρού μήκους στη Βόρεια Ελλάδα.',
 })
 </script>
 
@@ -9,9 +9,9 @@ useSeoMeta({
   <main class="fund-page">
     <section class="fund-hero" aria-labelledby="fund-title">
       <div class="fund-intro">
-        <h1 id="fund-title">Retina Fund</h1>
+        <h1 id="fund-title">Retina x Emphasis<br />Film Fund</h1>
         <p class="fund-subtitle">
-          1ο Χρηματοδοτικό Πρόγραμμα της Retina Studios για Ταινίες Μικρού Μήκους στη Βόρειο Ελλάδα
+          1ο κοινό χρηματοδοτικό πρόγραμμα της Retina Studios και του Emphasis Art Centre για ταινίες μικρού μήκους στη Βόρεια Ελλάδα
         </p>
         <ul class="fund-award" role="list">
           <li>
@@ -54,9 +54,10 @@ useSeoMeta({
     </section>
 
     <section class="fund-about" aria-labelledby="fund-about-title">
-      <h2 id="fund-about-title">Σχετικά με το Retina Fund</h2>
+      <h2 id="fund-about-title">Σχετικά με το Retina x Emphasis Film Fund</h2>
       <p class="fund-section-copy">
-        Η Retina Studios παρουσιάζει το Retina Fund, το πρώτο της χρηματοδοτικό πρόγραμμα για ταινίες μικρού μήκους.
+        Η Retina Studios παρουσιάζει το Retina x Emphasis Film Fund σε συνεργασία με το
+        <a href="https://emphasis-art.org/">Emphasis Art Centre</a>, τον μη κερδοσκοπικό φορέα του προγράμματος.
         Στόχος μας είναι να βοηθήσουμε τους δημιουργούς να περάσουν από το σενάριο στα γυρίσματα.
       </p>
       <p class="fund-section-copy">
@@ -67,7 +68,7 @@ useSeoMeta({
     <section class="fund-sponsors" aria-labelledby="fund-sponsors-title">
       <h2 id="fund-sponsors-title">Χορηγοί</h2>
       <p class="fund-section-copy">
-        Οι χορηγοί του Retina Fund συμβάλλουν στην παραγωγή ταινιών μικρού μήκους στη Βόρεια Ελλάδα.
+        Οι χορηγοί του Retina x Emphasis Film Fund συμβάλλουν στην παραγωγή ταινιών μικρού μήκους στη Βόρεια Ελλάδα.
         Τα ονόματά τους θα ανακοινωθούν εδώ.
       </p>
       <ul class="sponsor-list" role="list" aria-label="Θέσεις για λογότυπα χορηγών">
@@ -187,9 +188,14 @@ h2 {
   font-family: 'RetinaAvenirHeavy', Arial, sans-serif;
 }
 
+.fund-intro {
+  container-type: inline-size;
+}
+
 h1 {
   margin: 0;
-  font-size: clamp(3rem, 10vw, 8rem);
+  font-size: 10cqi;
+  white-space: nowrap;
   font-variant-caps: small-caps;
   font-weight: 900;
   line-height: 1;
