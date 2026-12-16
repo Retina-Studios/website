@@ -1,4 +1,8 @@
 <script setup lang="ts">
+definePageMeta({
+  layout: false,
+})
+
 useSeoMeta({
   title: 'Retina x Emphasis Film Fund | Retina Studios',
   description: 'Η Retina Studios και το Emphasis Art Centre προσφέρουν €1.000 σε μετρητά και ενοικίαση εξοπλισμού αξίας €1.000 για ταινία μικρού μήκους στη Βόρεια Ελλάδα.',
@@ -38,7 +42,7 @@ async function showJuror(juror: (typeof jury)[number]) {
       <div class="fund-intro">
         <h1 id="fund-title">Retina x Emphasis<br />Film Fund</h1>
         <p class="fund-subtitle">
-          1ο κοινό χρηματοδοτικό πρόγραμμα της Retina Studios και του Emphasis Art Centre για ταινίες μικρού μήκους στη Βόρεια Ελλάδα
+          1ο χρηματοδοτικό πρόγραμμα για ταινίες μικρού μήκους στη Βόρεια Ελλάδα
         </p>
         <ul class="fund-award" role="list">
           <li>
@@ -82,24 +86,34 @@ async function showJuror(juror: (typeof jury)[number]) {
 
     <section class="fund-about" aria-labelledby="fund-about-title">
       <h2 id="fund-about-title">Σχετικά με το Retina x Emphasis Film Fund</h2>
+      <div class="fund-story">
+        <p>
+          Οι ταινίες σπάνια προχωρούν με ένα μόνο βήμα. Χτίζονται σταδιακά: με μια ιδέα που
+          παίρνει μορφή, με ανθρώπους που συναντιούνται γύρω από αυτήν και με τις ευκαιρίες
+          που δίνουν σε ένα σχέδιο λόγο να συνεχίσει.
+        </p>
+        <p>
+          Το Retina x Emphasis Film Fund θέλει να είναι μια τέτοια αφετηρία: να βοηθήσει μια
+          ιδέα να γίνει πιο συγκεκριμένη, να φέρει μια ομάδα πιο κοντά και να ανοίξει τον δρόμο
+          για το επόμενο βήμα, μέχρι η ταινία να βρεθεί πιο κοντά στην υλοποίησή της.
+        </p>
+      </div>
       <p class="fund-section-copy">
-        Η Retina Studios παρουσιάζει το Retina x Emphasis Film Fund σε συνεργασία με το
-        <a href="https://emphasis-art.org/">Emphasis Art Centre</a>, τον μη κερδοσκοπικό φορέα του προγράμματος.
+        Η <a href="/">Retina Studios</a> παρουσιάζει το Retina x Emphasis Film Fund σε συνεργασία με το
+        <a href="https://emphasis-art.org/">Emphasis Art Centre</a>.
         Στόχος μας είναι να βοηθήσουμε τους δημιουργούς να περάσουν από το σενάριο στα γυρίσματα.
-      </p>
-      <p class="fund-section-copy">
-        Το πρόγραμμα στηρίζει μια ταινία που θα γυριστεί στη Βόρεια Ελλάδα, με €1.000 σε μετρητά και ενοικίαση εξοπλισμού αξίας €1.000.
       </p>
     </section>
 
     <section class="fund-sponsors" aria-labelledby="fund-sponsors-title">
       <h2 id="fund-sponsors-title">Χορηγοί</h2>
       <p class="fund-section-copy">
-        Οι χορηγοί του Retina x Emphasis Film Fund συμβάλλουν στην παραγωγή ταινιών μικρού μήκους στη Βόρεια Ελλάδα.
-        Τα ονόματά τους θα ανακοινωθούν εδώ.
+        Το Retina x Emphasis Film Fund πραγματοποιείται χάρη στους χορηγούς που πιστεύουν
+        στις νέες ιδέες και στους ανθρώπους που τις κάνουν πράξη. Η στήριξή τους δίνει σε
+        αυτή την πρωτοβουλία τη δυνατότητα να γίνει το πρώτο βήμα για μια νέα ταινία.
       </p>
       <ul class="sponsor-list" role="list" aria-label="Θέσεις για λογότυπα χορηγών">
-        <li v-for="position in 13" :key="position" class="sponsor-logo-placeholder">
+        <li v-for="position in 12" :key="position" class="sponsor-logo-placeholder">
           Λογότυπο
         </li>
       </ul>
@@ -108,7 +122,9 @@ async function showJuror(juror: (typeof jury)[number]) {
     <section class="fund-jury" aria-labelledby="fund-jury-title">
       <h2 id="fund-jury-title">Κριτική επιτροπή</h2>
       <p class="fund-section-copy">
-        Η κριτική επιτροπή θα διαβάσει τα σενάρια και θα επιλέξει το έργο που θα λάβει την ενίσχυση.
+        Η επιτροπή συγκροτείται από επαγγελματίες του κινηματογράφου με διαφορετικές
+        διαδρομές, ειδικότητες και δημιουργικές οπτικές. Η πολυφωνία αυτή φέρνει τις προτάσεις
+        σε διάλογο με διαφορετικές πλευρές της κινηματογραφικής πρακτικής.
       </p>
       <ul class="jury-list" role="list">
         <li v-for="(juror, index) in jury" :key="index">
@@ -323,7 +339,7 @@ h2 {
 .fund-process,
 .fund-sponsors,
 .fund-jury {
-  border-top: 1px solid #e5e5e5;
+  border-top: 1px solid #111;
 }
 
 .fund-steps {
@@ -337,7 +353,6 @@ h2 {
 }
 
 .fund-section-copy {
-  max-width: 65ch;
   margin: 0 0 1.5rem;
   line-height: 1.6;
 }
@@ -346,9 +361,42 @@ h2 {
   margin-bottom: 0;
 }
 
+.fund-section-copy a {
+  padding: 0 0.1em;
+  color: #111;
+  font-weight: 400;
+  text-decoration-color: currentcolor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.fund-section-copy a:hover {
+  background: #111;
+  color: #fff;
+}
+
+.fund-section-copy a:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+.fund-story {
+  margin: 0 0 1.5rem;
+}
+
+.fund-story p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.fund-story p + p {
+  margin-top: 1rem;
+}
+
 .sponsor-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1rem;
   margin: 0;
   padding: 0;
@@ -412,7 +460,11 @@ h2 {
 }
 
 .jury-card:hover,
-.jury-card:focus-visible,
+.jury-card:focus-visible {
+  background: #111;
+  color: #fff;
+}
+
 .jury-close:hover {
   background: #f9d342;
 }
@@ -458,6 +510,10 @@ h2 {
   .deadline-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .sponsor-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 620px) {
@@ -485,6 +541,10 @@ h2 {
 @media (max-width: 420px) {
   .deadline-list {
     grid-template-columns: 1fr;
+  }
+
+  .sponsor-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 </style>
