@@ -84,75 +84,81 @@ async function showJuror(juror: (typeof jury)[number]) {
       </div>
     </section>
 
-    <section class="fund-about" aria-labelledby="fund-about-title">
-      <h2 id="fund-about-title">Σχετικά με το Retina x Emphasis Film Fund</h2>
-      <div class="fund-story">
-        <p>
-          Οι ταινίες σπάνια προχωρούν με ένα μόνο βήμα. Χτίζονται σταδιακά: με μια ιδέα που
-          παίρνει μορφή, με ανθρώπους που συναντιούνται γύρω από αυτήν και με τις ευκαιρίες
-          που δίνουν σε ένα σχέδιο λόγο να συνεχίσει.
-        </p>
-        <p>
-          Το Retina x Emphasis Film Fund θέλει να είναι μια τέτοια αφετηρία: να βοηθήσει μια
-          ιδέα να γίνει πιο συγκεκριμένη, να φέρει μια ομάδα πιο κοντά και να ανοίξει τον δρόμο
-          για το επόμενο βήμα, μέχρι η ταινία να βρεθεί πιο κοντά στην υλοποίησή της.
+    <section class="fund-about-section" aria-labelledby="fund-about-title">
+      <div class="fund-about">
+        <h2 id="fund-about-title">Σχετικά με το Retina x Emphasis Film Fund</h2>
+        <div class="fund-story">
+          <p>
+            Οι ταινίες σπάνια προχωρούν με ένα μόνο βήμα. Χτίζονται σταδιακά: με μια ιδέα που
+            παίρνει μορφή, με ανθρώπους που συναντιούνται γύρω από αυτήν και με τις ευκαιρίες
+            που δίνουν σε ένα σχέδιο λόγο να συνεχίσει.
+          </p>
+          <p>
+            Το Retina x Emphasis Film Fund θέλει να είναι μια τέτοια αφετηρία: να βοηθήσει μια
+            ιδέα να γίνει πιο συγκεκριμένη, να φέρει μια ομάδα πιο κοντά και να ανοίξει τον δρόμο
+            για το επόμενο βήμα, μέχρι η ταινία να βρεθεί πιο κοντά στην υλοποίησή της.
+          </p>
+        </div>
+        <p class="fund-section-copy">
+          Η <a href="/">Retina Studios</a> παρουσιάζει το Retina x Emphasis Film Fund σε συνεργασία με το
+          <a href="https://emphasis-art.org/">Emphasis Art Centre</a>.
+          Στόχος μας είναι να βοηθήσουμε τους δημιουργούς να περάσουν από το σενάριο στα γυρίσματα.
         </p>
       </div>
-      <p class="fund-section-copy">
-        Η <a href="/">Retina Studios</a> παρουσιάζει το Retina x Emphasis Film Fund σε συνεργασία με το
-        <a href="https://emphasis-art.org/">Emphasis Art Centre</a>.
-        Στόχος μας είναι να βοηθήσουμε τους δημιουργούς να περάσουν από το σενάριο στα γυρίσματα.
-      </p>
     </section>
 
-    <section class="fund-sponsors" aria-labelledby="fund-sponsors-title">
-      <h2 id="fund-sponsors-title">Χορηγοί</h2>
-      <p class="fund-section-copy">
-        Το Retina x Emphasis Film Fund πραγματοποιείται χάρη στους χορηγούς που πιστεύουν
-        στις νέες ιδέες και στους ανθρώπους που τις κάνουν πράξη. Η στήριξή τους δίνει σε
-        αυτή την πρωτοβουλία τη δυνατότητα να γίνει το πρώτο βήμα για μια νέα ταινία.
-      </p>
-      <ul class="sponsor-list" role="list" aria-label="Θέσεις για λογότυπα χορηγών">
-        <li v-for="position in 12" :key="position" class="sponsor-logo-placeholder">
-          Λογότυπο
-        </li>
-      </ul>
-    </section>
+    <section class="fund-contributors" aria-label="Χορηγοί και κριτική επιτροπή">
+      <div class="fund-contributors-inner">
+        <section class="fund-sponsors" aria-labelledby="fund-sponsors-title">
+          <h2 id="fund-sponsors-title">Χορηγοί</h2>
+          <p class="fund-section-copy">
+            Το Retina x Emphasis Film Fund πραγματοποιείται χάρη στους χορηγούς που πιστεύουν
+            στις νέες ιδέες και στους ανθρώπους που τις κάνουν πράξη. Η στήριξή τους δίνει σε
+            αυτή την πρωτοβουλία τη δυνατότητα να γίνει το πρώτο βήμα για μια νέα ταινία.
+          </p>
+          <ul class="sponsor-list" role="list" aria-label="Θέσεις για λογότυπα χορηγών">
+            <li v-for="position in 12" :key="position" class="sponsor-logo-placeholder">
+              Λογότυπο
+            </li>
+          </ul>
+        </section>
 
-    <section class="fund-jury" aria-labelledby="fund-jury-title">
-      <h2 id="fund-jury-title">Κριτική επιτροπή</h2>
-      <p class="fund-section-copy">
-        Η επιτροπή συγκροτείται από επαγγελματίες του κινηματογράφου με διαφορετικές
-        διαδρομές, ειδικότητες και δημιουργικές οπτικές. Η πολυφωνία αυτή φέρνει τις προτάσεις
-        σε διάλογο με διαφορετικές πλευρές της κινηματογραφικής πρακτικής.
-      </p>
-      <ul class="jury-list" role="list">
-        <li v-for="(juror, index) in jury" :key="index">
-          <button type="button" class="jury-card" aria-haspopup="dialog" @click="showJuror(juror)">
-            <img
-              class="jury-portrait"
-              :class="{ 'jury-placeholder': !juror }"
-              :src="juror?.photo ?? '/images/retina-fund/judge-placeholder.svg'"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <span>{{ juror?.name ?? 'Προσεχώς' }}</span>
-          </button>
-        </li>
-      </ul>
-      <dialog ref="juryDialog" class="jury-dialog" aria-labelledby="juror-name" @click.self="juryDialog?.close()">
-        <article>
-          <button type="button" class="jury-close" aria-label="Κλείσιμο" @click="juryDialog?.close()">×</button>
-          <img v-if="selectedJuror" :src="selectedJuror.photo" alt="" />
-          <h3 id="juror-name">{{ selectedJuror?.name ?? 'Μέλος της κριτικής επιτροπής' }}</h3>
-          <template v-if="selectedJuror">
-            <strong>{{ selectedJuror.role }}</strong>
-            <p>{{ selectedJuror.bio }}</p>
-          </template>
-          <p v-else>Το όνομα και το βιογραφικό του μέλους θα ανακοινωθούν σύντομα.</p>
-        </article>
-      </dialog>
+        <section class="fund-jury" aria-labelledby="fund-jury-title">
+          <h2 id="fund-jury-title">Κριτική επιτροπή</h2>
+          <p class="fund-section-copy">
+            Η επιτροπή συγκροτείται από επαγγελματίες του κινηματογράφου με διαφορετικές
+            διαδρομές, ειδικότητες και δημιουργικές οπτικές. Η πολυφωνία αυτή φέρνει τις προτάσεις
+            σε διάλογο με διαφορετικές πλευρές της κινηματογραφικής πρακτικής.
+          </p>
+          <ul class="jury-list" role="list">
+            <li v-for="(juror, index) in jury" :key="index">
+              <button type="button" class="jury-card" aria-haspopup="dialog" @click="showJuror(juror)">
+                <img
+                  class="jury-portrait"
+                  :class="{ 'jury-placeholder': !juror }"
+                  :src="juror?.photo ?? '/images/retina-fund/judge-placeholder.svg'"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span>{{ juror?.name ?? 'Προσεχώς' }}</span>
+              </button>
+            </li>
+          </ul>
+          <dialog ref="juryDialog" class="jury-dialog" aria-labelledby="juror-name" @click.self="juryDialog?.close()">
+            <article>
+              <button type="button" class="jury-close" aria-label="Κλείσιμο" @click="juryDialog?.close()">×</button>
+              <img v-if="selectedJuror" :src="selectedJuror.photo" alt="" />
+              <h3 id="juror-name">{{ selectedJuror?.name ?? 'Μέλος της κριτικής επιτροπής' }}</h3>
+              <template v-if="selectedJuror">
+                <strong>{{ selectedJuror.role }}</strong>
+                <p>{{ selectedJuror.bio }}</p>
+              </template>
+              <p v-else>Το όνομα και το βιογραφικό του μέλους θα ανακοινωθούν σύντομα.</p>
+            </article>
+          </dialog>
+        </section>
+      </div>
     </section>
 
     <section id="apply" class="fund-process" aria-labelledby="fund-process-title">
@@ -164,7 +170,37 @@ async function showJuror(juror: (typeof jury)[number]) {
         <li>Η Retina Studios ανακοινώνει τον νικητή.</li>
       </ol>
     </section>
+
+    <section class="fund-faq" aria-labelledby="fund-faq-title">
+      <h2 id="fund-faq-title">Συχνές ερωτήσεις</h2>
+      <div class="faq-list">
+        <details>
+          <summary>Ποιοι μπορούν να υποβάλουν αίτηση;</summary>
+          <p>Το πρόγραμμα απευθύνεται σε δημιουργούς που ετοιμάζουν ταινία μικρού μήκους στη Βόρεια Ελλάδα.</p>
+        </details>
+        <details>
+          <summary>Τι περιλαμβάνει η ενίσχυση;</summary>
+          <p>Η επιλεγμένη πρόταση θα λάβει €1.000 σε μετρητά και ενοικίαση εξοπλισμού αξίας €1.000 από τη Retina Studios.</p>
+        </details>
+        <details>
+          <summary>Τι χρειάζεται για την υποβολή;</summary>
+          <p>Οι αναλυτικές οδηγίες και ο σύνδεσμος υποβολής θα δημοσιευτούν εδώ πριν από την έναρξη των αιτήσεων.</p>
+        </details>
+        <details>
+          <summary>Πότε θα ανακοινωθεί η επιλεγμένη ταινία;</summary>
+          <p>Η ανακοίνωση θα γίνει μετά την ολοκλήρωση της αξιολόγησης όλων των έγκυρων υποβολών.</p>
+        </details>
+      </div>
+    </section>
   </main>
+  <footer class="fund-footer">
+    <img
+      src="/images/branding/retina-logo-invert.png"
+      alt="Retina Studios"
+      width="134"
+      height="103"
+    />
+  </footer>
 </template>
 
 <style scoped>
@@ -194,6 +230,21 @@ async function showJuror(juror: (typeof jury)[number]) {
   font-weight: 300;
 }
 
+.fund-footer {
+  display: grid;
+  min-height: 15rem;
+  place-items: center;
+  padding: 2rem;
+  background: #000;
+}
+
+.fund-footer img {
+  display: block;
+  width: 134px;
+  height: 103px;
+  object-fit: contain;
+}
+
 .fund-hero {
   position: relative;
   isolation: isolate;
@@ -220,6 +271,7 @@ async function showJuror(juror: (typeof jury)[number]) {
 .fund-deadlines-inner,
 .fund-about,
 .fund-process,
+.fund-faq,
 .fund-sponsors,
 .fund-jury {
   width: min(980px, calc(100% - 2rem));
@@ -310,6 +362,19 @@ h2 {
   background: #fff8e5;
 }
 
+.fund-about-section {
+  padding-top: clamp(1.75rem, 3vw, 2.5rem);
+  padding-bottom: clamp(5rem, 8vw, 7rem);
+  background: #fff8e5;
+}
+
+.fund-about {
+  padding: clamp(1.75rem, 4vw, 3rem);
+  background: #111;
+  color: #fff;
+  box-shadow: 0.75rem 0.75rem 0 #f9d342;
+}
+
 .fund-deadlines-inner {
   padding-block: clamp(3.75rem, 6vw, 5.5rem);
 }
@@ -336,10 +401,23 @@ h2 {
   margin-top: clamp(2.5rem, 4vw, 3.5rem);
 }
 
-.fund-process,
-.fund-sponsors,
-.fund-jury {
-  border-top: 1px solid #111;
+.fund-contributors {
+  background: #f9d342;
+}
+
+.fund-contributors-inner {
+  width: min(980px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.fund-contributors .fund-sponsors,
+.fund-contributors .fund-jury {
+  width: auto;
+  margin-inline: 0;
+}
+
+.fund-contributors .fund-sponsors {
+  border-top: 0;
 }
 
 .fund-steps {
@@ -350,6 +428,51 @@ h2 {
 
 .fund-steps li + li {
   margin-top: 0.75rem;
+}
+
+.fund-faq {
+  padding-bottom: clamp(4rem, 7vw, 6rem);
+}
+
+.faq-list {
+  border-top: 1px solid #111;
+}
+
+.faq-list details {
+  border-bottom: 1px solid #111;
+}
+
+.faq-list summary {
+  position: relative;
+  cursor: pointer;
+  padding: 1.125rem 2.5rem 1.125rem 0;
+  font-family: 'RetinaAvenirHeavy', Arial, sans-serif;
+  font-size: 1.125rem;
+  list-style: none;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary::after {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  content: '+';
+  font: 2rem / 1 'RetinaFundGeologica', Arial, sans-serif;
+  transform: translateY(-50%);
+}
+
+.faq-list details[open] summary::after {
+  content: '−';
+}
+
+.faq-list p {
+  max-width: 70ch;
+  margin: 0;
+  padding: 0 2.5rem 1.25rem 0;
+  line-height: 1.6;
 }
 
 .fund-section-copy {
@@ -369,6 +492,19 @@ h2 {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.fund-about .fund-section-copy a {
+  color: #fff;
+}
+
+.fund-about .fund-section-copy a:hover {
+  background: #fff;
+  color: #111;
+}
+
+.fund-about .fund-section-copy a:focus-visible {
+  outline-color: #fff;
 }
 
 .fund-section-copy a:hover {
@@ -407,9 +543,9 @@ h2 {
   display: grid;
   place-items: center;
   aspect-ratio: 1;
-  border: 1px solid #e5e5e5;
-  background: #fafafa;
-  color: #555;
+  border: 1px solid #111;
+  background: #fff;
+  color: #111;
 }
 
 .jury-list {
