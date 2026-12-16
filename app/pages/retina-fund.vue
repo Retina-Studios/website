@@ -102,7 +102,25 @@ useSeoMeta({
             και την εκπαίδευση νέων δημιουργών.
           </p>
         </li>
-        <li v-for="position in 2" :key="position" class="jury-card">
+        <li class="jury-card">
+          <div class="jury-portrait">
+            <img
+              src="/images/retina-fund/vasilis-loules.webp"
+              alt="Βασίλης Λουλές"
+              width="720"
+              height="897"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <h3>Βασίλης Λουλές</h3>
+          <p>Σκηνοθέτης μυθοπλασίας και ντοκιμαντέρ</p>
+          <p class="jury-bio">
+            Σκηνοθέτησε το ντοκιμαντέρ «Φιλιά εις τα παιδιά» και βραβευμένες ταινίες μικρού μήκους.
+            Συνεργάστηκε με την ΕΡΤ ως συντονιστής του προγράμματος «μικροφίλμ» για ταινίες μικρού μήκους.
+          </p>
+        </li>
+        <li class="jury-card">
           <div class="jury-portrait-placeholder">
             <img src="/images/retina-fund/judge-placeholder.svg" alt="" width="24" height="24" />
           </div>
